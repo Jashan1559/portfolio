@@ -65,7 +65,7 @@ export default function Footer() {
       </div>
 
       <p className="bg-wall px-5 py-3 text-center font-pixel text-sm text-blush">
-        © {new Date().getFullYear()} {person.name}. Made in Chandigarh.
+        © {new Date().getFullYear()} {person.name}. 
       </p>
     </footer>
   )
