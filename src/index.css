@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FBF1EC;
+  --color-paper: #FFF8F4;
+  --color-blush: #F2C4CE;
+  --color-rose: #E39AAE;
+  --color-plum: #7A3B4A;
+  --color-ink: #3B2A2F;
+  --color-muted: #6E5A60;
+  --color-sage: #9DB08A;
+  --color-butter: #F4D27A;
+  --color-wall: #7B4254;
+
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-body: "Work Sans", system-ui, sans-serif;
+  --font-pixel: "Pixelify Sans", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  /* faint graph-paper grid behind the window */
+  background-image:
+    linear-gradient(rgb(122 59 74 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(122 59 74 / 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-plum);
+  outline-offset: 3px;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+}
+
+/* Section heading on a strip of highlighter tape */
+.tape {
+  background: linear-gradient(transparent 38%, var(--color-butter) 38%, var(--color-butter) 92%, transparent 92%);
+  padding: 0 0.3em;
+}
+
+/* ---------- motion ---------- */
+
+/* z z z floating up from the sleeping cat */
+@keyframes snooze {
+  0%   { opacity: 0; transform: translate(0, 0) scale(.7); }
+  20%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(-28px, -60px) scale(1.15); }
+}
+.zzz span {
+  position: absolute;
+  animation: snooze 3.6s ease-out infinite;
+  opacity: 0;
+}
+.zzz span:nth-child(2) { animation-delay: 1.2s; }
+.zzz span:nth-child(3) { animation-delay: 2.4s; }
+
+/* status dot */
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(157 176 138 / .7); }
+  50% { box-shadow: 0 0 0 6px rgb(157 176 138 / 0); }
+}
+.status-dot { animation: pulse 2.4s ease-in-out infinite; }
+
+/* blinking caret after the headline */
+@keyframes caret { 50% { opacity: 0; } }
+.caret { animation: caret 1.1s steps(1) infinite; }
+
+/* footer: city windows switching off and on */
+@keyframes lights {
+  0%, 62%, 100% { opacity: 0; }
+  66%, 92% { opacity: 1; }
+}
+.light-off {
+  position: absolute;
+  background: var(--color-wall);
+  opacity: 0;
+  animation: lights 9s steps(1) infinite;
+}
+
+/* clickable cards lift a little and press down */
+.card { transition: transform .12s ease, box-shadow .12s ease; cursor: pointer; }
+.card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--color-plum); }
+.card:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--color-plum); }
+
+/* popup window opening */
+@keyframes win-open {
+  from { opacity: 0; transform: scale(.94) translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.popup[open] { animation: win-open .22s cubic-bezier(.2,.9,.3,1.2); }
+.popup::backdrop {
+  background: rgb(59 42 47 / .45);
+  backdrop-filter: blur(2px);
+  animation: fade-in .2s ease-out;
+}
+body:has(.popup[open]) { overflow: hidden; }
+
+/* the pipeline in the Anomo window draws itself when it opens */
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes appear { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.pipe-line { transform-origin: left; animation: draw 1.1s cubic-bezier(.6,.1,.2,1) .15s both; }
+.pipe-step { animation: appear .4s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .zzz span, .status-dot, .caret, .light-off { animation: none; }
+  .zzz span:first-child { opacity: 1; }
+  .pipe-line, .pipe-step, .popup[open], .popup::backdrop { animation: none; }
+  .card, .card:hover, .card:active { transition: none; transform: none; }
+}
